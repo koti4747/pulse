@@ -1,0 +1,9 @@
+# Sites that Pulse monitors — one URL per line.
+# Lines starting with # are ignored. Replace these with your own.
+https://www.google.com
+https://www.github.com
+https://www.python.org
+https://www.cloudflare.com
+# The host below does not exist (reserved .invalid domain), so it always
+# shows as a red "down" row — proof the monitor really detects outages.
+https://service-offline.pulse-demo.invalid

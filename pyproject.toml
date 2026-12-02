@@ -1,0 +1,10 @@
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# E = style errors, F = real bugs (unused vars, undefined names), I = import order
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+# Let tests import the `pulse` package from the project root.
+pythonpath = ["."]
