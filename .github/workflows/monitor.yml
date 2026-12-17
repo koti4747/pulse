@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deploy_first.outputs.page_url || steps.deploy_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -35,6 +35,19 @@ jobs:
         with:
           path: public
 
-      - name: Deploy to GitHub Pages
-        id: deployment
+      # GitHub sometimes can't see the just-uploaded artifact for a few
+      # seconds ("No artifacts named github-pages were found"). So: try once,
+      # and if that fails, wait 30 seconds and try again.
+      - name: Deploy to GitHub Pages (first try)
+        id: deploy_first
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait before retry
+        if: steps.deploy_first.outcome == 'failure'
+        run: sleep 30
+
+      - name: Deploy to GitHub Pages (retry)
+        id: deploy_retry
+        if: steps.deploy_first.outcome == 'failure'
         uses: actions/deploy-pages@v4
